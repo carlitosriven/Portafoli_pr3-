@@ -1,0 +1,187 @@
+[
+  {
+    "id": "1",
+    "title": "Crear un CRUD complet amb Resource Controller",
+    "slug": "crud-resource-controller",
+    "tags": ["eloquent", "controllers", "blade"],
+    "description": "Implementar les operacions Create, Read, Update i Delete amb un controller de recursos.",
+    "steps": [
+      "Crear la migració per la taula",
+      "Crear el model Eloquent",
+      "Generar el controller amb php artisan make:controller NomController --resource",
+      "Definir la ruta resource",
+      "Implementar els mètodes index, create, store, show, edit, update, destroy",
+      "Crear les vistes Blade corresponents"
+    ],
+    "code": [
+      {
+        "lang": "php",
+        "title": "Rutes i Controller",
+        "content": "// routes/web.php\nRoute::resource('articles', ArticleController::class);\n\n// ArticleController.php\npublic function index()\n{\n    $articles = Article::latest()->paginate(10);\n    return view('articles.index', compact('articles'));\n}\n\npublic function store(Request $request)\n{\n    $validated = $request->validate([\n        'title' => 'required|max:255',\n        'content' => 'required',\n    ]);\n    Article::create($validated);\n    return redirect()->route('articles.index');\n}"
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "title": "Autenticació amb Laravel Breeze",
+    "slug": "auth-breeze",
+    "tags": ["auth", "blade"],
+    "description": "Configurar login, registre i recuperació de contrasenya en minuts.",
+    "steps": [
+      "Instal·lar Breeze: composer require laravel/breeze --dev",
+      "Executar php artisan breeze:install",
+      "Escollir Blade (o Inertia/Vue)",
+      "Executar npm install && npm run build",
+      "Executar les migracions php artisan migrate",
+      "Provar les rutes /login, /register, /dashboard"
+    ],
+    "code": [
+      {
+        "lang": "bash",
+        "title": "Instal·lació",
+        "content": "composer require laravel/breeze --dev\nphp artisan breeze:install blade\nnpm install\nnpm run build\nphp artisan migrate"
+      },
+      {
+        "lang": "php",
+        "title": "Protegir rutes",
+        "content": "Route::middleware(['auth'])->group(function () {\n    Route::get('/dashboard', [DashboardController::class, 'index'])\n        ->name('dashboard');\n});"
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "title": "API REST amb Resources",
+    "slug": "api-resources",
+    "tags": ["api", "eloquent"],
+    "description": "Exposar dades via API amb format consistent mitjançant API Resources.",
+    "steps": [
+      "Crear API Resource: php artisan make:resource UserResource",
+      "Configurar els camps a retornar al mètode toArray()",
+      "Crear ResourceCollection per llistats",
+      "Utilitzar en el controller: return new UserResource($user)",
+      "Definir rutes a routes/api.php"
+    ],
+    "code": [
+      {
+        "lang": "php",
+        "title": "UserResource",
+        "content": "public function toArray($request)\n{\n    return [\n        'id' => $this->id,\n        'name' => $this->name,\n        'email' => $this->email,\n        'created_at' => $this->created_at->toIso8601String(),\n    ];\n}"
+      },
+      {
+        "lang": "php",
+        "title": "Controller",
+        "content": "public function show(User $user)\n{\n    return new UserResource($user);\n}\n\npublic function index()\n{\n    return UserResource::collection(User::all());\n}"
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "title": "Relacions Eloquent: hasMany i belongsTo",
+    "slug": "eloquent-relations",
+    "tags": ["eloquent"],
+    "description": "Definir i utilitzar relacions entre models.",
+    "steps": [
+      "Assegurar claus foranes a la base de dades",
+      "Definir hasMany al model pare",
+      "Definir belongsTo al model fill",
+      "Utilitzar eager loading per evitar N+1",
+      "Accedir a les relacions: $user->posts"
+    ],
+    "code": [
+      {
+        "lang": "php",
+        "title": "Models",
+        "content": "// User.php\npublic function posts()\n{\n    return $this->hasMany(Post::class);\n}\n\n// Post.php\npublic function user()\n{\n    return $this->belongsTo(User::class);\n}\n\n// Evitar N+1\n$posts = Post::with('user')->get();"
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "title": "Validació amb Form Request",
+    "slug": "form-request-validation",
+    "tags": ["validation", "controllers"],
+    "description": "Validació reutilitzable amb classes Form Request.",
+    "steps": [
+      "Crear Form Request: php artisan make:request StoreArticleRequest",
+      "Definir regles al mètode rules()",
+      "Personalitzar missatges si cal",
+      "Utilitzar al controller: StoreArticleRequest $request",
+      "Laravel valida automàticament abans d'entrar al mètode"
+    ],
+    "code": [
+      {
+        "lang": "php",
+        "title": "StoreArticleRequest",
+        "content": "public function rules()\n{\n    return [\n        'title' => 'required|string|max:255',\n        'content' => 'required|string',\n        'published_at' => 'nullable|date',\n    ];\n}\n\npublic function messages()\n{\n    return [\n        'title.required' => 'El títol és obligatori',\n    ];\n}"
+      }
+    ]
+  },
+  {
+    "id": "6",
+    "title": "Middleware personalitzat",
+    "slug": "custom-middleware",
+    "tags": ["middleware", "auth"],
+    "description": "Crear middleware per a lògica d'autorització o filtres.",
+    "steps": [
+      "Crear middleware: php artisan make:middleware EnsureUserIsAdmin",
+      "Implementar handle() amb la lògica",
+      "Registrar a bootstrap/app.php o Kernel",
+      "Assignar a rutes o grups",
+      "Opcional: crear alias al Kernel"
+    ],
+    "code": [
+      {
+        "lang": "php",
+        "title": "EnsureUserIsAdmin",
+        "content": "public function handle(Request $request, Closure $next)\n{\n    if (!$request->user() || !$request->user()->is_admin) {\n        abort(403, 'Accés no autoritzat');\n    }\n    return $next($request);\n}"
+      },
+      {
+        "lang": "php",
+        "title": "Ús a rutes",
+        "content": "Route::middleware('admin')->group(function () {\n    Route::get('/admin', [AdminController::class, 'index']);\n});"
+      }
+    ]
+  },
+  {
+    "id": "7",
+    "title": "Testing amb PHPUnit",
+    "slug": "testing-phpunit",
+    "tags": ["testing", "api"],
+    "description": "Escriure tests unitaris i d'integració per l'aplicació.",
+    "steps": [
+      "Crear test: php artisan make:test ArticleTest",
+      "Per tests HTTP: extends TestCase amb get/post",
+      "Utilitzar RefreshDatabase per tests amb BD",
+      "Assert responses: assertStatus, assertJson",
+      "Executar: php artisan test"
+    ],
+    "code": [
+      {
+        "lang": "php",
+        "title": "Test d'API",
+        "content": "public function test_can_list_articles()\n{\n    $response = $this->getJson('/api/articles');\n    $response->assertStatus(200)\n        ->assertJsonStructure(['data']);\n}\n\npublic function test_can_create_article()\n{\n    $data = ['title' => 'Test', 'content' => 'Contingut'];\n    $response = $this->postJson('/api/articles', $data);\n    $response->assertStatus(201);\n    $this->assertDatabaseHas('articles', $data);\n}"
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "title": "Seeding: dades inicials",
+    "slug": "database-seeding",
+    "tags": ["eloquent", "migrations"],
+    "description": "Omplir la base de dades amb dades de prova o inicials.",
+    "steps": [
+      "Crear seeder: php artisan make:seeder UserSeeder",
+      "Implementar run() amb Model::create() o insert()",
+      "Cridar desde DatabaseSeeder",
+      "Executar: php artisan db:seed",
+      "O amb migrate: php artisan migrate --seed"
+    ],
+    "code": [
+      {
+        "lang": "php",
+        "title": "UserSeeder",
+        "content": "public function run()\n{\n    User::factory(10)->create();\n    // o\n    User::create([\n        'name' => 'Admin',\n        'email' => 'admin@example.com',\n        'password' => Hash::make('password'),\n    ]);\n}"
+      }
+    ]
+  }
+]

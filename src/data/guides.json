@@ -1,0 +1,72 @@
+[
+  {
+    "id": "routing",
+    "title": "Routing",
+    "slug": "routing",
+    "description": "El sistema de routing de Laravel define com les peticions HTTP arriben als controladors.",
+    "content": "El **routing** és el cor de qualsevol aplicació web. Laravel permet definir rutes de manera molt expressiva i clara.\n\n## Ruta bàsica\n\n```php\nRoute::get('/welcome', function () {\n    return view('welcome');\n});\n```\n\n## Rutes amb paràmetres\n\n```php\nRoute::get('/user/{id}', function (string $id) {\n    return 'Usuari ' . $id;\n});\n```\n\n## Rutes amb paràmetres opcionals\n\n```php\nRoute::get('/user/{name?}', function (?string $name = 'Guest') {\n    return 'Hola ' . $name;\n});\n```\n\n## Grups de rutes\n\n```php\nRoute::prefix('admin')->group(function () {\n    Route::get('/users', ...);\n    Route::get('/posts', ...);\n});\n```"
+  },
+  {
+    "id": "mvc",
+    "title": "Arquitectura MVC",
+    "slug": "mvc",
+    "description": "Model-View-Controller: la separació clara entre dades, presentació i lògica.",
+    "content": "Laravel segueix el patró **MVC** (Model-View-Controller).\n\n- **Model**: Representa les dades i la lògica de negoci. Normalment interactua amb la base de dades.\n- **View**: La capa de presentació. En Laravel són les vistes Blade.\n- **Controller**: Coordina models i vistes. Rep les peticions i retorna respostes.\n\n```php\n// Controller\nclass UserController extends Controller\n{\n    public function show(User $user)\n    {\n        return view('users.show', ['user' => $user]);\n    }\n}\n```\n\nAquesta separació facilita el manteniment i el testing."
+  },
+  {
+    "id": "controllers",
+    "title": "Controllers",
+    "slug": "controllers",
+    "description": "Els controladors organitzen la lògica de les peticions HTTP.",
+    "content": "Els **controllers** són classes que gestionen la lògica de l'aplicació.\n\n## Crear un controller\n\n```bash\nphp artisan make:controller UserController\n```\n\n## Controller de recursos\n\n```php\nRoute::resource('users', UserController::class);\n```\n\nAixò crea automàticament 7 rutes: index, create, store, show, edit, update, destroy.\n\n## Tipus de mètodes\n\n- **index()**: Llistar recurs\n- **show()**: Mostrar un recurs\n- **create()**: Formulari de creació\n- **store()**: Guardar nou recurs\n- **edit()**: Formulari d'edició\n- **update()**: Actualitzar recurs\n- **destroy()**: Eliminar recurs"
+  },
+  {
+    "id": "blade",
+    "title": "Blade Templates",
+    "slug": "blade",
+    "description": "El motor de plantilles de Laravel amb sintaxi clara i directives útils.",
+    "content": "**Blade** és el motor de plantilles de Laravel. Els fitxers tenen extensió `.blade.php`.\n\n## Mostrar dades\n\n```blade\n<h1>Hola {{ $nom }}</h1>\n{!! $html !!}  {{-- Sense escapament --}}\n```\n\n## Directives de control\n\n```blade\n@if($usuari)\n    <p>Benvingut!</p>\n@else\n    <p>Identifica't</p>\n@endif\n\n@foreach($items as $item)\n    <li>{{ $item->nom }}</li>\n@endforeach\n```\n\n## Herència de plantilles\n\n```blade\n@extends('layouts.app')\n@section('content')\n    <h1>Contingut</h1>\n@endsection\n```"
+  },
+  {
+    "id": "eloquent",
+    "title": "Eloquent ORM",
+    "slug": "eloquent",
+    "description": "L'ORM elegant de Laravel per treballar amb la base de dades.",
+    "content": "**Eloquent** és l'ORM d'Laravel. Permet treballar amb taules com si fossin classes.\n\n## Model bàsic\n\n```php\nclass Post extends Model\n{\n    protected $table = 'posts';\n    protected $fillable = ['titol', 'contingut'];\n}\n```\n\n## Relacions\n\n```php\n// Un usuari té molts posts\npublic function posts()\n{\n    return $this->hasMany(Post::class);\n}\n\n// Un post pertany a un usuari\npublic function user()\n{\n    return $this->belongsTo(User::class);\n}\n```\n\n## Query Builder\n\n```php\nUser::where('actiu', true)->orderBy('nom')->get();\nPost::find(1);\nUser::create(['nom' => 'Pere', 'email' => 'pere@mail.com']);\n```"
+  },
+  {
+    "id": "migrations",
+    "title": "Migrations",
+    "slug": "migrations",
+    "description": "Control de versions per a l'esquema de la base de dades.",
+    "content": "Les **migrations** són com un control de versions per a la base de dades.\n\n## Crear una migració\n\n```bash\nphp artisan make:migration create_users_table\n```\n\n## Estructura d'una migració\n\n```php\npublic function up()\n{\n    Schema::create('users', function (Blueprint $table) {\n        $table->id();\n        $table->string('name');\n        $table->string('email')->unique();\n        $table->timestamp('email_verified_at')->nullable();\n        $table->string('password');\n        $table->rememberToken();\n        $table->timestamps();\n    });\n}\n\npublic function down()\n{\n    Schema::dropIfExists('users');\n}\n```\n\n## Executar migracions\n\n```bash\nphp artisan migrate\nphp artisan migrate:rollback\nphp artisan migrate:fresh  // Borra tot i recrea\n```"
+  },
+  {
+    "id": "middleware",
+    "title": "Middleware",
+    "slug": "middleware",
+    "description": "Filtres que processen les peticions abans d'arribar al controller.",
+    "content": "El **middleware** actua com a filtre entre la petició i la resposta.\n\n## Middleware d'autenticació\n\n```php\nRoute::get('/dashboard', function () {\n    // ...\n})->middleware('auth');\n```\n\n## Crear middleware personalitzat\n\n```bash\nphp artisan make:middleware CheckAge\n```\n\n```php\npublic function handle(Request $request, Closure $next)\n{\n    if ($request->age <= 18) {\n        return redirect('home');\n    }\n    return $next($request);\n}\n```\n\n## Grups de middleware\n\n```php\nRoute::middleware(['auth', 'admin'])->group(function () {\n    Route::get('/admin', ...);\n});\n```"
+  },
+  {
+    "id": "validation",
+    "title": "Validation",
+    "slug": "validation",
+    "description": "Validació robusta i expressiva de les dades d'entrada.",
+    "content": "Laravel ofereix un sistema de **validació** molt potent.\n\n## Validació bàsica\n\n```php\n$request->validate([\n    'title' => 'required|max:255',\n    'email' => 'required|email|unique:users',\n    'age' => 'required|integer|min:18',\n]);\n```\n\n## Regles personalitzades\n\n```php\n'password' => [\n    'required',\n    'confirmed',\n    Password::min(8)->mixedCase()->numbers(),\n]\n```\n\n## Missatges d'error\n\n```php\n$request->validate($rules, [\n    'title.required' => 'El títol és obligatori',\n]);\n```\n\nSi la validació falla, Laravel retorna automàticament els errors a la vista."
+  },
+  {
+    "id": "api",
+    "title": "API REST",
+    "slug": "api",
+    "description": "Crear APIs RESTful amb Laravel i API Resources.",
+    "content": "Laravel facilita la creació d'**APIs REST**.\n\n## Rutes API\n\n```php\nRoute::get('/users', [UserController::class, 'index']);\nRoute::get('/users/{user}', [UserController::class, 'show']);\nRoute::post('/users', [UserController::class, 'store']);\nRoute::put('/users/{user}', [UserController::class, 'update']);\nRoute::delete('/users/{user}', [UserController::class, 'destroy']);\n```\n\n## API Resources\n\n```php\nphp artisan make:resource UserResource\n```\n\n```php\npublic function toArray($request)\n{\n    return [\n        'id' => $this->id,\n        'name' => $this->name,\n        'email' => $this->email,\n    ];\n}\n```\n\n## Sanctum per autenticació\n\nLaravel Sanctum ofereix autenticació per SPA i tokens per APIs."
+  },
+  {
+    "id": "auth",
+    "title": "Autenticació",
+    "slug": "auth",
+    "description": "Sistema complet d'autenticació i autorització.",
+    "content": "Laravel inclou **Laravel Breeze**, **Jetstream** o **Fortify** per autenticació.\n\n## Laravel Breeze (simple)\n\n```bash\ncomposer require laravel/breeze --dev\nphp artisan breeze:install\n```\n\nInclou: login, registre, recuperació de contrasenya, verificació d'email.\n\n## Protegir rutes\n\n```php\nRoute::middleware(['auth'])->group(function () {\n    Route::get('/dashboard', [DashboardController::class, 'index']);\n});\n```\n\n## Polítiques d'autorització\n\n```php\nGate::define('update-post', function (User $user, Post $post) {\n    return $user->id === $post->user_id;\n});\n```\n\n## Verificar en el controller\n\n```php\n$this->authorize('update', $post);\n```"
+  }
+]

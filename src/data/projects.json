@@ -1,0 +1,82 @@
+[
+  {
+    "id": "1",
+    "slug": "ecommerce-laravel",
+    "title": "Botiga Online (E-commerce)",
+    "objective": "Plataforma de vendes online amb catàleg de productes, cistella de la compra, procés de checkout i gestió d'usuaris. Ideal per mostrar competència en CRUD complex, sessions, pagaments i gestió d'estat.",
+    "modules": ["Eloquent", "Auth", "Blade", "Validation", "Middleware", "API (opcional)"],
+    "stack": "Laravel 11, MySQL, Blade, Tailwind, Stripe/PayPal",
+    "difficulty": "Alta",
+    "image": "/projects/ecommerce.jpg",
+    "highlights": [
+      "Catàleg amb filtratge i cerca",
+      "Cistella amb sessions",
+      "Checkout amb integració de pagament",
+      "Panell d'administració per productes i comandes"
+    ]
+  },
+  {
+    "id": "2",
+    "slug": "blog-cms",
+    "title": "Blog / CMS Editorial",
+    "objective": "Sistema de gestió de continguts per a publicacions. Articles amb categorització, tags, comentaris, cerca i panell d'administració. Demostra domini de relacions Eloquent i gestió de contingut.",
+    "modules": ["Eloquent", "Blade", "Auth", "Validation", "Migrations", "Routing"],
+    "stack": "Laravel 11, SQLite/MySQL, Blade, Alpine.js",
+    "difficulty": "Mitjana",
+    "image": "/projects/blog.jpg",
+    "highlights": [
+      "CRUD d'articles amb editor",
+      "Sistema de categories i tags",
+      "Comentaris amb relacions",
+      "Cerca i filtre per data"
+    ]
+  },
+  {
+    "id": "3",
+    "slug": "api-serveis",
+    "title": "API REST per a Serveis",
+    "objective": "Backend API per a aplicacions mòbils o SPAs. Autenticació amb Sanctum, rate limiting, documentació amb OpenAPI/Swagger. Perfecte per mostrar competència en arquitectura API.",
+    "modules": ["API", "Auth (Sanctum)", "Eloquent", "Validation", "Middleware"],
+    "stack": "Laravel 11, PostgreSQL, Sanctum, Postman/Insomnia",
+    "difficulty": "Mitjana-Alta",
+    "image": "/projects/api.jpg",
+    "highlights": [
+      "Endpoints REST ben dissenyats",
+      "Autenticació amb tokens",
+      "API Resources per responses consistents",
+      "Rate limiting i CORS"
+    ]
+  },
+  {
+    "id": "4",
+    "slug": "portal-usuaris",
+    "title": "Portal d'Usuaris / Intranet",
+    "objective": "Àrea privada per a usuaris registrats amb perfil, pujada de fitxers, notificacions i dashboard personalitzat. Inclou rols (admin, usuari) i autorització amb Polítiques.",
+    "modules": ["Auth", "Eloquent", "Middleware", "Blade", "Validation", "Migrations"],
+    "stack": "Laravel 11, MySQL, Blade, Livewire o Inertia",
+    "difficulty": "Mitjana",
+    "image": "/projects/portal.jpg",
+    "highlights": [
+      "Registre i login complet",
+      "Perfil d'usuari editable",
+      "Pujada i gestió de fitxers",
+      "Sistema de rols i permisos"
+    ]
+  },
+  {
+    "id": "5",
+    "slug": "gestor-tasques",
+    "title": "Gestor de Tasques (Kanban)",
+    "objective": "Aplicació tipus Trello per gestionar tasques en columnes (To Do, In Progress, Done). Drag & drop, assignació d'usuaris i deadlines. Ideal per projectes petits.",
+    "modules": ["Eloquent", "Auth", "API", "Blade", "Validation"],
+    "stack": "Laravel 11, MySQL, Blade + Alpine.js o Vue/React (SPA)",
+    "difficulty": "Mitjana",
+    "image": "/projects/kanban.jpg",
+    "highlights": [
+      "Columnes dinàmiques",
+      "Relacions many-to-many (tasques-usuaris)",
+      "Interfície reactiva",
+      "Notificacions de deadlines"
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "question": "Quin és el comando per crear un nou controller a Laravel?",
+    "options": ["php artisan create:controller", "php artisan make:controller", "php artisan new:controller", "composer make:controller"],
+    "correct": 1
+  },
+  {
+    "id": 2,
+    "question": "Quina extensió tenen els fitxers de vistes Blade?",
+    "options": [".php", ".blade", ".blade.php", ".view"],
+    "correct": 2
+  },
+  {
+    "id": 3,
+    "question": "Quin mètode s'utilitza per obtenir TOTS els registres d'una taula amb Eloquent?",
+    "options": ["all()", "get()", "fetch()", "retrieve()"],
+    "correct": 1
+  },
+  {
+    "id": 4,
+    "question": "On es defineixen les rutes de l'API a Laravel?",
+    "options": ["routes/web.php", "routes/api.php", "app/Http/routes.php", "config/routes.php"],
+    "correct": 1
+  },
+  {
+    "id": 5,
+    "question": "Quin paquet ofereix autenticació per APIs amb tokens a Laravel?",
+    "options": ["Passport", "Sanctum", "Auth", "JWT"],
+    "correct": 1
+  },
+  {
+    "id": 6,
+    "question": "Quina relació Eloquent s'utilitza quan un model pertany a un altre?",
+    "options": ["hasMany", "belongsTo", "hasOne", "belongsToMany"],
+    "correct": 1
+  },
+  {
+    "id": 7,
+    "question": "Quin comando executa les migracions pendents?",
+    "options": ["php artisan migrations:run", "php artisan migrate", "php artisan run:migrate", "php artisan db:migrate"],
+    "correct": 1
+  },
+  {
+    "id": 8,
+    "question": "Com es diu el mètode que s'executa quan una validació falla a un Form Request?",
+    "options": ["failedValidation()", "onFailure()", "invalid()", "validateFailed()"],
+    "correct": 0
+  },
+  {
+    "id": 9,
+    "question": "Quin middleware s'aplica per protegir rutes que requereixen usuari autenticat?",
+    "options": ["guest", "auth", "verified", "session"],
+    "correct": 1
+  },
+  {
+    "id": 10,
+    "question": "Quina directiva Blade s'utilitza per evitar atacs XSS escapant el contingut?",
+    "options": ["{!! !!}", "{{ }}", "@escape", "#{ }"],
+    "correct": 1
+  }
+]
